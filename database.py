@@ -26,3 +26,12 @@ def listar_jogos():
     cursor.close()
     conexao.close()
     return jogos
+
+def remover_jogo(id_jogo):
+    conexao = conectar()
+    cursor = conexao.cursor()
+    j1 = "DELETE FROM jogos WHERE id_jogo = %s"
+    cursor.execute(j1, (id_jogo,))
+    conexao.commit()
+    cursor.close()
+    conexao.close()
