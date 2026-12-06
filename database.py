@@ -14,4 +14,15 @@ def receber_jogo(nome,status,data_lancamento,plataforma,nota):
     conexao.commit()
     cursor.close()
     conexao.close()
-    
+
+def listar_jogos():
+    conexao = conectar()
+    cursor = conexao.cursor()
+
+    sql = "SELECT * FROM jogos"
+    cursor.execute(sql)
+    jogos = cursor.fetchall()   # pega todos os resultados
+
+    cursor.close()
+    conexao.close()
+    return jogos
